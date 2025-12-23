@@ -26,6 +26,8 @@ This repository contains the solution for **Task 2** of the Aoroa Labs AI/ML Res
     - LightGBM, XGBoost, Prophet 모델 비교 및 최적 모델 선정 (LightGBM 최종 채택).
 
 ---
+## 📊 Outputs (결과물 설명)
+
 
 ## 📂 Project Structure (폴더 구조)
 
@@ -45,5 +47,71 @@ The project is organized into a modular `src` package for maintainability.
 │   ├── clustering.py       # Task 2-1: Feature Engineering & Clustering (군집화)
 │   ├── forecasting.py      # Task 2-2: Time-series Engineering & Modeling (예측)
 │   └── utils.py            # Utilities (Seed fixing / 유틸리티)
-└── output/                 # Output Artifacts (결과물 저장소)
+└── output/                 # Output Artifacts (결과물 저장소)```
+```
+## 🚀 Installation & Usage (설치 및 실행)
 
+### 1. Prerequisites (사전 요구사항)
+- **Python 3.8+** is required.
+- The dataset file **`aiml_test_data.xlsx`** must be placed in the **root directory** of the project.
+- Python 3.8 이상 버전을 권장합니다.
+- 분석할 데이터 파일 **`aiml_test_data.xlsx`** 이 프로젝트 최상위(Root) 경로에 위치해야 합니다.
+
+### 2. Installation (설치)
+Install the required Python dependencies using `pip`.
+아래 명령어를 통해 분석에 필요한 라이브러리를 설치합니다.
+
+```bash
+pip install -r requirements.txt
+```
+### 3. Execution (실행)
+Run the `main.py` script to execute the full analysis pipeline (**Preprocessing → EDA → Clustering → Forecasting**).
+`main.py`를 실행하면 전처리부터 예측까지 모든 과정이 순차적으로 수행되며, 결과는 `output/` 폴더에 저장됩니다.
+
+```bash
+python main.py
+```
+
+## 📊 Outputs (결과물 설명)
+
+Upon successful execution, the `output/` directory will contain the following artifacts:
+스크립트 실행이 완료되면 `output/` 디렉토리에 다음 파일들이 생성됩니다.
+
+### 1. Data & Models (데이터 및 모델)
+* **`user_segmentation_results.csv`**:
+    User data tagged with 8 distinct customer segments (e.g., Standard VIP, Discount Champions).
+    (8개 세그먼트가 태깅된 유저별 데이터)
+* **`best_model_importance.csv`**:
+    Top 15 feature drivers for the winning forecast model.
+    (최종 예측 모델의 주요 변수 중요도 Top 15)
+* **`models/`**:
+    Directory containing the serialized model files (JSON/TXT) and metadata.
+    (학습된 모델 파일 및 메타데이터 저장 폴더)
+
+### 2. Visualizations (시각화 리포트)
+* **`shopping_mode_analysis.png`**:
+    6-panel analysis showing user distribution, revenue contribution, and behavioral metrics by Shopping Mode.
+    (쇼핑 모드별 유저 행동 패턴 및 매출 기여도 분석)
+* **`segmentation_tsne.png`**:
+    2D t-SNE projection visualizing the separation of the 8 customer segments.
+    (고객 세그먼트 분포 시각화)
+* **`timeseries_eda.png`**:
+    Daily sales timeline, weekly seasonality, and monthly trends.
+    (일별 매출 추세 및 요일/월별 계절성 분석)
+* **`forecast_comparison.png`**:
+    Performance comparison plot of Actual Sales vs. Baseline, Prophet, XGBoost, and LightGBM predictions.
+    (실제 매출 vs 모델별 예측 비교 그래프)
+
+---
+
+## 🧠 Methodology (주요 적용 방법론)
+
+### 1. Customer Segmentation: "Approach 2" (고객 세분화)
+* **Per-Mode Clustering:** Instead of clustering the entire user base at once, users were first split by **'Shopping Mode'** (Standard 10m/0%, Discount 15m/Sale, Premium 30m/0%) to respect distinct behavioral patterns.
+* **K-Means:** Applied K-Means clustering within each mode to identify actionable sub-groups (e.g., "Discount VIPs" vs "Discount Casuals").
+* **모드별 군집화:** 전체 고객을 한 번에 군집화하는 대신, '쇼핑 모드'별로 나누어 군집화하여 비즈니스 액션의 구체성을 확보했습니다.
+
+### 2. Sales Forecasting: Advanced Feature Engineering (매출 예측)
+* **70+ Features:** Generated comprehensive features including **Cyclic Encoding** (Day/Month sin-cos), **EMA** (Exponential Moving Average), and **Behavioral Lags** (Yesterday's mode counts) to capture trends without data leakage.
+* **Model Selection:** Validated Baseline, Prophet, XGBoost, and LightGBM using **TimeSeriesSplit**. LightGBM was selected as the winner (MAPE 3.80%).
+* **고도화된 특성 공학:** 단순 시계열뿐만 아니라 Cyclic Encoding, 지수이동평균(EMA), 쇼핑 모드 선행 지표 등 70개 이상의 파생 변수를 생성하여 모델 성능을 극대화했습니다.
