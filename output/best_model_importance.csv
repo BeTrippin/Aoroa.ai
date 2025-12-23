@@ -1,0 +1,16 @@
+Feature,Importance
+count_efficient,481
+lag_21,352
+count_premium,345
+count_discount,302
+daily_avg_app_time,244
+lag_14,243
+daily_avg_discount_rate,208
+lag_7,168
+lag_28,122
+lag_60,109
+lag_1,108
+roll_std_14,101
+roll_std_7,97
+lag_90,96
+roll_mean_7,92
